@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* TruthLens — dark-only design tokens */
+  --background: #0A0A0F;
+  --foreground: #E8E8F0;
+  --card: #13131A;
+  --card-foreground: #E8E8F0;
+  --popover: #13131A;
+  --popover-foreground: #E8E8F0;
+  --primary: #6366F1;
+  --primary-foreground: #ffffff;
+  --secondary: #1C1C26;
+  --secondary-foreground: #A0A0B8;
+  --muted: #1C1C26;
+  --muted-foreground: #6B6B88;
+  --accent: #6366F1;
+  --accent-foreground: #ffffff;
+  --destructive: #EF4444;
+  --destructive-foreground: #ffffff;
+  --border: #22222E;
+  --input: #1C1C26;
+  --ring: #6366F1;
+  /* Verdict colors */
+  --verdict-true: #22C55E;
+  --verdict-false: #EF4444;
+  --verdict-unverified: #F59E0B;
+  /* Status ring colors */
+  --ring-idle: #4B4B6A;
+  --ring-listening: #3B82F6;
+  --ring-analyzing: #A855F7;
+  --chart-1: #6366F1;
+  --chart-2: #22C55E;
+  --chart-3: #EF4444;
+  --chart-4: #F59E0B;
+  --chart-5: #A855F7;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-verdict-true: var(--verdict-true);
+  --color-verdict-false: var(--verdict-false);
+  --color-verdict-unverified: var(--verdict-unverified);
+  --color-ring-idle: var(--ring-idle);
+  --color-ring-listening: var(--ring-listening);
+  --color-ring-analyzing: var(--ring-analyzing);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes spin-ring {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes slide-up-fade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes waveform-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+.animate-pulse-ring { animation: pulse-ring 2s ease-in-out infinite; }
+.animate-spin-ring { animation: spin-ring 1.2s linear infinite; }
+.animate-blink-cursor { animation: blink-cursor 1s step-end infinite; }
+.animate-slide-up-fade { animation: slide-up-fade 0.4s ease-out forwards; }
+.animate-slide-in-left { animation: slide-in-left 0.35s ease-out forwards; }
+.animate-waveform-bar { animation: waveform-bar 0.8s ease-in-out infinite; }
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
